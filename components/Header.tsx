@@ -76,7 +76,7 @@ const Header = ({ headerData, slug, existTranslation }: { headerData: HeaderData
     { id: t.TIPS, url: '/tips' },
     { id: t.IMAGE_CAPTIONS, url: '/image-captions' },
     { id: t.REPOSITORIES, url: '/repositories' },
-  ];
+  ].filter(page => locale !== 'en' || page.url !== '/image-captions');
   const { data: notePosts = [] } = useNotePosts();
   const localPosts = locale === 'en' ? headerData.tips_en : headerData.tips_ja;
   const newTips = mergeArticlePosts(localPosts, notePosts).slice(0, 6).map(post => (
