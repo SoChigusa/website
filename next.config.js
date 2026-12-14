@@ -1,4 +1,12 @@
 const CopyPlugin = require('copy-webpack-plugin');
+const talks = require('./data/talks.json');
+
+// Each talk is its own Vercel project serving the Slidev build under /talks/<slug>/.
+// These rewrites show it on this site's domain (data/talks.json lists slug and deployment origin).
+const talkRewrites = talks.flatMap(({ slug, origin }) => [
+  { source: `/talks/${slug}`, destination: `${origin}/talks/${slug}/`, locale: false },
+  { source: `/talks/${slug}/:path*`, destination: `${origin}/talks/${slug}/:path*`, locale: false },
+]);
 
 module.exports = {
   //...
@@ -25,6 +33,9 @@ module.exports = {
     );
 
     return config;
+  },
+  async rewrites() {
+    return talkRewrites;
   },
   i18n: {
     locales: ['en', 'ja'],
