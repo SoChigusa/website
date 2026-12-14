@@ -11,7 +11,6 @@ import NewspaperIcon from '@mui/icons-material/Newspaper';
 import SummarizeIcon from '@mui/icons-material/Summarize';
 import VideoLibraryIcon from '@mui/icons-material/VideoLibrary';
 import SlideshowIcon from '@mui/icons-material/Slideshow';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 
 const PublicationCard = ({ publication, expanded, handle }: { publication: Publication, expanded?: boolean, handle?: AccordionOnChange }) => {
   const { t } = useLocale();
@@ -118,23 +117,6 @@ const PublicationCard = ({ publication, expanded, handle }: { publication: Publi
     );
   };
 
-  // PDF of the same talk, exported by the talk repository as /talks/<slug>/<slug>.pdf.
-  const TalkPdfLink = () => {
-    if (!publication.talkSlug) {
-      return null;
-    }
-
-    return (
-      <a href={`/talks/${publication.talkSlug}/${publication.talkSlug}.pdf`} target="_blank" rel="noreferrer">
-        <Tooltip title={t.OPEN_TALK_PDF} placement="bottom" arrow>
-          <IconButton aria-label={t.OPEN_TALK_PDF}>
-            <PictureAsPdfIcon />
-          </IconButton>
-        </Tooltip>
-      </a>
-    );
-  };
-
   return (
     <Accordion expanded={expanded} onChange={handle}>
       <AccordionSummary
@@ -179,7 +161,6 @@ const PublicationCard = ({ publication, expanded, handle }: { publication: Publi
                     <PosterLink />
                     <SlideLink />
                     <TalkLink />
-                    <TalkPdfLink />
                     {eprint ?
                       <Link href={`https://arxiv.org/pdf/${eprint}.pdf`} target="_blank">
                         <Tooltip title={t.OPEN_PDF} placement="bottom" arrow>
