@@ -34,6 +34,7 @@ export default {
   SHOW_POSTER: 'ポスターを表示',
   SHOW_SLIDE: 'スライドを表示',
   OPEN_TALK_SLIDES: '講演スライドを開く',
+  OPEN_TALK_PDF: '講演スライド (PDF)',
   OPEN_PDF: 'PDFを開く',
   SHOW_RS_HISTORY: '研究の興味の変遷を見る',
   SEE_ON_ARXIV: 'arXivで見る',

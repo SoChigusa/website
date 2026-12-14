@@ -34,6 +34,7 @@ export default {
   SHOW_POSTER: 'Show poster',
   SHOW_SLIDE: 'Show slide',
   OPEN_TALK_SLIDES: 'Open talk slides',
+  OPEN_TALK_PDF: 'Talk slides (PDF)',
   OPEN_PDF: 'Open PDF',
   SHOW_RS_HISTORY: 'Show research interests history',
   SEE_ON_ARXIV: 'See on arXiv',
