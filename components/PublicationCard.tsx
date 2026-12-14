@@ -10,6 +10,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import NewspaperIcon from '@mui/icons-material/Newspaper';
 import SummarizeIcon from '@mui/icons-material/Summarize';
 import VideoLibraryIcon from '@mui/icons-material/VideoLibrary';
+import SlideshowIcon from '@mui/icons-material/Slideshow';
 
 const PublicationCard = ({ publication, expanded, handle }: { publication: Publication, expanded?: boolean, handle?: AccordionOnChange }) => {
   const { t } = useLocale();
@@ -97,6 +98,22 @@ const PublicationCard = ({ publication, expanded, handle }: { publication: Publi
     }
   }
 
+  // Web slides of a talk on this paper, served under /talks/<slug>/ (see data/talks.json).
+  // A plain link (full page load), because the path is a rewrite to the talk's own deployment.
+  const TalkLink = () => {
+    if (!publication.talkSlug) {
+      return null;
+    }
+
+    return (
+      <Tooltip title={t.OPEN_TALK_SLIDES} placement="bottom" arrow>
+        <IconButton href={`/talks/${publication.talkSlug}/`} target="_blank" rel="noreferrer" aria-label={t.OPEN_TALK_SLIDES}>
+          <SlideshowIcon />
+        </IconButton>
+      </Tooltip>
+    );
+  };
+
   return (
     <Accordion expanded={expanded} onChange={handle}>
       <AccordionSummary
@@ -140,6 +157,7 @@ const PublicationCard = ({ publication, expanded, handle }: { publication: Publi
                     <RecordLink />
                     <PosterLink />
                     <SlideLink />
+                    <TalkLink />
                     {eprint ?
                       <Link href={`https://arxiv.org/pdf/${eprint}.pdf`} target="_blank">
                         <Tooltip title={t.OPEN_PDF} placement="bottom" arrow>

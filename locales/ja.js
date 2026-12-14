@@ -33,6 +33,7 @@ export default {
   RESEARCH_DESCRIPTION: '研究活動のまとめ（論文、講演、受賞歴）【千草颯】',
   SHOW_POSTER: 'ポスターを表示',
   SHOW_SLIDE: 'スライドを表示',
+  OPEN_TALK_SLIDES: '講演スライドを開く',
   OPEN_PDF: 'PDFを開く',
   SHOW_RS_HISTORY: '研究の興味の変遷を見る',
   SEE_ON_ARXIV: 'arXivで見る',

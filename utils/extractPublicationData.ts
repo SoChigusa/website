@@ -63,6 +63,9 @@ const extractPublicationData = async ({ slice = -1 }) => {
             if ('slideName' in materials[i]) {
               publication.slideName = materials[i].slideName;
             }
+            if ('talkSlug' in materials[i]) {
+              publication.talkSlug = materials[i].talkSlug;
+            }
           }
 
           // save

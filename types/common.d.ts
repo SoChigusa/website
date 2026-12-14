@@ -32,6 +32,7 @@ interface Publication {
   record?: string
   posterName?: string
   slideName?: string
+  talkSlug?: string
 }
 
 interface Materials {
@@ -40,6 +41,7 @@ interface Materials {
   record?: string
   posterName?: string
   slideName?: string
+  talkSlug?: string
 }
 
 interface Talk {

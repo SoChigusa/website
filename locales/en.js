@@ -33,6 +33,7 @@ export default {
   RESEARCH_DESCRIPTION: 'Summary of research works of So Chigusa: publications, talks, and awards',
   SHOW_POSTER: 'Show poster',
   SHOW_SLIDE: 'Show slide',
+  OPEN_TALK_SLIDES: 'Open talk slides',
   OPEN_PDF: 'Open PDF',
   SHOW_RS_HISTORY: 'Show research interests history',
   SEE_ON_ARXIV: 'See on arXiv',

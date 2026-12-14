@@ -3,9 +3,10 @@ const talks = require('./data/talks.json');
 
 // Each talk is its own Vercel project serving the Slidev build under /talks/<slug>/.
 // These rewrites show it on this site's domain (data/talks.json lists slug and deployment origin).
+// Next.js matches them with and without a locale prefix; external destinations get no prefix.
 const talkRewrites = talks.flatMap(({ slug, origin }) => [
-  { source: `/talks/${slug}`, destination: `${origin}/talks/${slug}/`, locale: false },
-  { source: `/talks/${slug}/:path*`, destination: `${origin}/talks/${slug}/:path*`, locale: false },
+  { source: `/talks/${slug}`, destination: `${origin}/talks/${slug}/` },
+  { source: `/talks/${slug}/:path*`, destination: `${origin}/talks/${slug}/:path*` },
 ]);
 
 module.exports = {
@@ -36,6 +37,10 @@ module.exports = {
   },
   async rewrites() {
     return talkRewrites;
+  },
+  // Talk pages have no Japanese version; drop the locale prefix.
+  async redirects() {
+    return [{ source: '/ja/talks/:path*', destination: '/talks/:path*', locale: false, permanent: false }];
   },
   i18n: {
     locales: ['en', 'ja'],
