@@ -99,18 +99,21 @@ const PublicationCard = ({ publication, expanded, handle }: { publication: Publi
   }
 
   // Web slides of a talk on this paper, served under /talks/<slug>/ (see data/talks.json).
-  // A plain link (full page load), because the path is a rewrite to the talk's own deployment.
+  // A plain <a> (full page load), because the path is a rewrite to the talk's own deployment.
+  // Same <a><IconButton/></a> nesting as the other links, so the icon lines up with them.
   const TalkLink = () => {
     if (!publication.talkSlug) {
       return null;
     }
 
     return (
-      <Tooltip title={t.OPEN_TALK_SLIDES} placement="bottom" arrow>
-        <IconButton href={`/talks/${publication.talkSlug}/`} target="_blank" rel="noreferrer" aria-label={t.OPEN_TALK_SLIDES}>
-          <SlideshowIcon />
-        </IconButton>
-      </Tooltip>
+      <a href={`/talks/${publication.talkSlug}/`} target="_blank" rel="noreferrer">
+        <Tooltip title={t.OPEN_TALK_SLIDES} placement="bottom" arrow>
+          <IconButton aria-label={t.OPEN_TALK_SLIDES}>
+            <SlideshowIcon />
+          </IconButton>
+        </Tooltip>
+      </a>
     );
   };
 
