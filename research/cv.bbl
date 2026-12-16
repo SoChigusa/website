@@ -1,7 +1,13 @@
 
 \providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
 
-\bibitem{Chigusa:2026}
+\bibitem{Chigusa:2026nhl}
+S.~Chigusa, M.~Moore and N.C.~Warrington, \emph{{Fluxonium qubits as tunable quantum sensors for dark photon dark matter}},  \href{https://arxiv.org/abs/2612.23142}{{\ttfamily 2612.23142}}.
+
+\bibitem{Chigusa:2026oek}
+S.~Chigusa, S.~Knapen, T.~Opferkuch, I.~Savoray, C.~Scherb and W.L.~Xu, \emph{{Searches for electroweak singlets at future plasma wakefield colliders}},  \href{https://arxiv.org/abs/2611.07056}{{\ttfamily 2611.07056}}.
+
+\bibitem{Chigusa:2026pgv}
 S.~Chigusa, \emph{{Adaptive detection of Rabi signals under composite hypotheses}},  \href{https://arxiv.org/abs/2609.16119}{{\ttfamily 2609.16119}}.
 
 \bibitem{Chigusa:2025azs}
